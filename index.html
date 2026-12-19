@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#092d35">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self'; img-src 'self' https:; connect-src https://ldghhjpixkdnvthwxyqp.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Кинонавигатор</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="mark" aria-hidden="true">🎬</span>
+      <div><h1>Кинонавигатор</h1><p>Наша семейная коллекция</p></div>
+    </header>
+    <form id="search" hidden>
+      <label for="query">Найти фильм или сериал</label>
+      <div class="searchbar">
+        <input id="query" type="search" placeholder="Например, Плетёный муж" autocomplete="off" maxlength="160" required>
+        <button type="submit" class="primary">Найти</button>
+      </div>
+      <p class="hint">Можно указать год выпуска.</p>
+    </form>
+    <p id="status" role="status">Проверяем доступ…</p>
+    <section id="choices" aria-label="Результаты поиска" hidden></section>
+    <section id="preview" aria-label="Карточка фильма" hidden>
+      <article>
+        <img id="poster" alt="Постер фильма" hidden referrerpolicy="no-referrer">
+        <div id="caption"></div>
+      </article>
+    </section>
+    <div id="actions" hidden>
+      <button id="publish" class="primary" type="button">Опубликовать</button>
+      <button id="cancel" class="secondary" type="button">Отмена</button>
+    </div>
+    <footer>Карточки публикуются в семейной теме «Кино».</footer>
+  </main>
+</body>
+</html>
