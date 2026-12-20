@@ -14,6 +14,7 @@ const cancel = get('cancel');
 let nonce = null;
 let busy = false;
 let allowPublish = false;
+let alreadyPublished = false;
 
 function status(message, error = false) {
   get('status').textContent = message;
@@ -28,6 +29,8 @@ function setBusy(value) {
 }
 function clear() {
   nonce = null;
+  alreadyPublished = false;
+  publish.textContent = 'Опубликовать';
   choices.replaceChildren();
   choices.hidden = preview.hidden = actions.hidden = true;
   poster.hidden = true;
@@ -85,7 +88,11 @@ function render(result) {
     }
     preview.hidden = actions.hidden = publish.hidden = false;
     allowPublish = result.publicationEnabled === true;
-    status(allowPublish ? 'Проверь карточку перед отправкой.' : 'Предпросмотр. Публикация пока отключена.');
+    alreadyPublished = result.alreadyPublished === true;
+    if (alreadyPublished) publish.textContent = 'Опубликовать повторно';
+    status(!allowPublish ? 'Предпросмотр. Публикация пока отключена.' :
+      alreadyPublished ? 'Фильм уже публиковался. Повторяй отправку, только если прежнее сообщение удалено.' :
+      'Проверь карточку перед отправкой.');
   } else if (result.kind === 'published') {
     status('Карточка опубликована в теме «Кино» ✓');
   } else if (result.kind === 'empty') {
@@ -108,7 +115,7 @@ async function perform(action, fields = {}) {
   } finally { setBusy(false); }
 }
 form.addEventListener('submit', event => {event.preventDefault();perform('search',{query:query.value.trim()});});
-publish.addEventListener('click', () => {if(nonce&&allowPublish)perform('publish',{nonce});});
+publish.addEventListener('click', () => {if(nonce&&allowPublish)perform('publish',{nonce,replaceDeleted:alreadyPublished});});
 cancel.addEventListener('click', () => {if(nonce)perform('cancel',{nonce});});
 async function init() {
   if (!app?.initData) {
